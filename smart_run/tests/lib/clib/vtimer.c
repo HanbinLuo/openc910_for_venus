@@ -27,10 +27,10 @@ int get_vtimer()
 
 void sim_end()
 {
-  int *END_ADDR;
-  END_ADDR = 0xA001FF48;
+  volatile unsigned int *END_ADDR;
+  END_ADDR = (volatile unsigned int *)0xA001FF48UL;
   unsigned int END_DATA;
   // END_DATA= 0xFFF;
-  END_DATA= 0x444333222;
+  END_DATA= 0x44333222U;
   *END_ADDR = END_DATA;
 }
